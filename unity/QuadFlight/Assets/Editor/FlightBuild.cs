@@ -47,47 +47,12 @@ public static class FlightBuild
         body.mass = QuadPlant.MassKg;
         body.useGravity = true;
 
-        Box(quad.transform, "Hull", new Vector3(0f, 0.012f, 0f), new Vector3(0.10f, 0.024f, 0.096f), new Color(0.15f, 0.16f, 0.18f));
-        Box(quad.transform, "Battery", new Vector3(0f, 0.042f, 0f), new Vector3(0.078f, 0.033f, 0.040f), new Color(0.1f, 0.35f, 0.7f));
-        Box(quad.transform, "SkidL", new Vector3(-0.032f, -0.07f, 0f), new Vector3(0.008f, 0.01f, 0.15f), new Color(0.2f, 0.2f, 0.22f));
-        Box(quad.transform, "SkidR", new Vector3(0.032f, -0.07f, 0f), new Vector3(0.008f, 0.01f, 0.15f), new Color(0.2f, 0.2f, 0.22f));
-
-        float arm = 0.14f * Mathf.Sqrt(0.5f);
-        Vector3[] motors =
-        {
-            new Vector3(-arm, 0.02f, arm),
-            new Vector3(arm, 0.02f, arm),
-            new Vector3(arm, 0.02f, -arm),
-            new Vector3(-arm, 0.02f, -arm),
-        };
-        for (int i = 0; i < 4; i++)
-        {
-            Vector3 outboard = new Vector3(motors[i].x, 0f, motors[i].z);
-            GameObject spar = GameObject.CreatePrimitive(PrimitiveType.Cube);
-            spar.name = "Arm" + i;
-            spar.transform.SetParent(quad.transform, false);
-            spar.transform.localPosition = outboard * 0.5f + Vector3.up * 0.004f;
-            spar.transform.localRotation = Quaternion.LookRotation(outboard.normalized, Vector3.up);
-            spar.transform.localScale = new Vector3(0.012f, 0.003f, outboard.magnitude);
-            spar.GetComponent<Renderer>().sharedMaterial = Lit(new Color(0.05f, 0.05f, 0.05f));
-            Object.DestroyImmediate(spar.GetComponent<Collider>());
-
-            GameObject motor = GameObject.CreatePrimitive(PrimitiveType.Cylinder);
-            motor.name = "Motor" + i;
-            motor.transform.SetParent(quad.transform, false);
-            motor.transform.localPosition = motors[i];
-            motor.transform.localScale = new Vector3(0.029f, 0.01f, 0.029f);
-            motor.GetComponent<Renderer>().sharedMaterial = Lit(new Color(0.25f, 0.25f, 0.28f));
-            Object.DestroyImmediate(motor.GetComponent<Collider>());
-
-            GameObject fan = GameObject.CreatePrimitive(PrimitiveType.Cylinder);
-            fan.name = "Fan" + i;
-            fan.transform.SetParent(quad.transform, false);
-            fan.transform.localPosition = motors[i] + Vector3.up * 0.012f;
-            fan.transform.localScale = new Vector3(0.132f, 0.0015f, 0.132f);
-            fan.GetComponent<Renderer>().sharedMaterial = Lit(new Color(0.75f, 0.2f, 0.12f));
-            Object.DestroyImmediate(fan.GetComponent<Collider>());
-        }
+        // Colliders follow the Fusion landing gear. The visible quad is the
+        // OBJ exported from BuildableQuad.f3d, drawn by QuadVisual.
+        ColliderBox(quad.transform, "Hull", new Vector3(0f, 0.012f, 0f), new Vector3(0.100f, 0.024f, 0.096f));
+        ColliderBox(quad.transform, "SkidL", new Vector3(-0.032f, -0.0725f, 0f), new Vector3(0.008f, 0.005f, 0.150f));
+        ColliderBox(quad.transform, "SkidR", new Vector3(0.032f, -0.0725f, 0f), new Vector3(0.008f, 0.005f, 0.150f));
+        quad.AddComponent<QuadVisual>();
 
         QuadPlant plant = quad.AddComponent<QuadPlant>();
         FlightGuide guide = quad.AddComponent<FlightGuide>();
@@ -158,7 +123,15 @@ public static class FlightBuild
             if (Application.isBatchMode || EditorApplication.isPlayingOrWillChangePlaymode)
                 return;
             GameObject quad = GameObject.Find("Quad");
-            if (quad == null || quad.GetComponent<StickPilot>() != null)
+            if (quad == null)
+                return;
+            if (quad.GetComponent<QuadVisual>() == null)
+            {
+                quad.AddComponent<QuadVisual>();
+                EditorSceneManager.MarkSceneDirty(quad.scene);
+                EditorSceneManager.SaveScene(quad.scene);
+            }
+            if (quad.GetComponent<StickPilot>() != null)
                 return;
             QuadPlant plant = quad.GetComponent<QuadPlant>();
             FlightGuide guide = quad.GetComponent<FlightGuide>();
@@ -233,14 +206,14 @@ public static class FlightBuild
         Object.DestroyImmediate(pad.GetComponent<Collider>());
     }
 
-    static void Box(Transform parent, string name, Vector3 position, Vector3 scale, Color color)
+    static void ColliderBox(Transform parent, string name, Vector3 position, Vector3 scale)
     {
         GameObject box = GameObject.CreatePrimitive(PrimitiveType.Cube);
         box.name = name;
         box.transform.SetParent(parent, false);
         box.transform.localPosition = position;
         box.transform.localScale = scale;
-        box.GetComponent<Renderer>().sharedMaterial = Lit(color);
+        box.GetComponent<Renderer>().enabled = false;
     }
 
     static Material Lit(Color color)

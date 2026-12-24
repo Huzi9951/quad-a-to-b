@@ -6,9 +6,9 @@ This repository is only that quad and that flight. It does not include the hoppe
 
 ![Fusion preview of the buildable quad](fusion/buildable-preview.png)
 
-The Unity flight, seen from the chase camera:
+The same solid in Unity, nose toward the camera:
 
-![Quad in the Unity flight](results/flight-shot.png)
+![The Fusion quad in Unity](results/unity-quad.png)
 
 ## What is in the repository
 
@@ -25,6 +25,7 @@ The Unity flight, seen from the chase camera:
 | `unity/QuadFlight/` | The Unity 6 project |
 | `results/quad-flight-result.txt` | The last automatic pad-to-pad test |
 | `results/stick-flight-result.txt` | The last scripted hand-controller test |
+| `results/unity-quad.png` | The Fusion solid, drawn in Unity |
 | `results/flight-shot.png` | A frame from the automatic flight |
 
 Unity's `Library`, `Logs`, and `UserSettings` folders are not in the repository. Unity rebuilds them the first time the project opens.
@@ -66,7 +67,7 @@ Hover for 643 g is about 161 g per motor, so hover sits near 28% throttle. Full 
 1. Install Unity 6000.6.9f1, the version in `unity/QuadFlight/ProjectSettings/ProjectVersion.txt`.
 2. In Unity Hub, add `unity/QuadFlight` and open it. The first open rebuilds the Library folder and takes a few minutes.
 3. Open `Assets/Scenes/Flight.unity` if it is not already open.
-4. Set the Game view scale to 1×, then press Play.
+4. Set the Game view scale to 1×, then press Play. The quad on the pad is the Fusion solid. The OBJ files it is drawn from are in `Assets/StreamingAssets/BuildableQuad`.
 
 The quad sits disarmed on pad A. Pressing Play does not start the automatic flight. You fly it.
 
