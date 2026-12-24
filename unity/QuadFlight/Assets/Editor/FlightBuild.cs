@@ -48,7 +48,7 @@ public static class FlightBuild
         body.useGravity = true;
 
         // Colliders follow the Fusion landing gear. The visible quad is the
-        // OBJ exported from BuildableQuad.f3d, drawn by QuadVisual.
+        // model Unity imported from the Fusion OBJ.
         ColliderBox(quad.transform, "Hull", new Vector3(0f, 0.012f, 0f), new Vector3(0.100f, 0.024f, 0.096f));
         ColliderBox(quad.transform, "SkidL", new Vector3(-0.032f, -0.0725f, 0f), new Vector3(0.008f, 0.005f, 0.150f));
         ColliderBox(quad.transform, "SkidR", new Vector3(0.032f, -0.0725f, 0f), new Vector3(0.008f, 0.005f, 0.150f));

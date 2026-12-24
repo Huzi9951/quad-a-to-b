@@ -136,7 +136,7 @@ After Fusion builds, the log prints the model's mass. The build on 16 December 2
 
 ## Flight model, and what it is not
 
-`unity/QuadFlight` flies this mass from pad A to pad B, 40 m away, with gravity on. The visible quad is the solid from `fusion/BuildableQuad.f3d`, exported to OBJ and turned so Fusion's nose, +X, is Unity's nose, +Z. The flying mass stays 643 g. Nothing in the controller writes the rigid body's velocity. Each motor pushes at its own position.
+`unity/QuadFlight` flies this mass from pad A to pad B, 40 m away, with gravity on. The visible quad is the OBJ Fusion exported from `fusion/BuildableQuad.f3d`. Unity imports that file. The imported model is turned so Fusion's nose, +X, is Unity's nose, +Z. The flying mass stays 643 g. Nothing in the controller writes the rigid body's velocity. Each motor pushes at its own position.
 
 - Thrust and current come from the bench table above. From 0 to 50% the curve is extended with the square of throttle, anchored at the 50% point, because the table starts at 50%. A 5% interference factor then cuts the thrust, as a stand-in for the four propellers working in each other's air. It is labeled as that stand-in, not as a measured installation loss.
 - Both thrust and current scale with the square of (pack voltage / 25.2 V). 25.2 V is the full 6S voltage the motor's peak figures are quoted at.

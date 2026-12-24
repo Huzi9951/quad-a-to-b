@@ -23,6 +23,7 @@ The same solid in Unity, nose toward the camera:
 | `fusion/buildable-build-log.txt` | The build log. It ends in `BUILD_OK` |
 | `fusion/buildable-preview.png` | A view of the solid |
 | `unity/QuadFlight/` | The Unity 6 project |
+| `unity/QuadFlight/Assets/Resources/BuildableQuad/` | The OBJ files Fusion exported, imported by Unity |
 | `results/quad-flight-result.txt` | The last automatic pad-to-pad test |
 | `results/stick-flight-result.txt` | The last scripted hand-controller test |
 | `results/unity-quad.png` | The Fusion solid, drawn in Unity |
@@ -67,7 +68,7 @@ Hover for 643 g is about 161 g per motor, so hover sits near 28% throttle. Full 
 1. Install Unity 6000.6.9f1, the version in `unity/QuadFlight/ProjectSettings/ProjectVersion.txt`.
 2. In Unity Hub, add `unity/QuadFlight` and open it. The first open rebuilds the Library folder and takes a few minutes.
 3. Open `Assets/Scenes/Flight.unity` if it is not already open.
-4. Set the Game view scale to 1×, then press Play. The quad on the pad is the Fusion solid. The OBJ files it is drawn from are in `Assets/StreamingAssets/BuildableQuad`.
+4. Set the Game view scale to 1×, then press Play. Unity cannot open the `.f3d` file. Fusion exported that archive to OBJ, and Unity imports those files from `Assets/Resources/BuildableQuad`. The quad on the pad is that imported model.
 
 The quad sits disarmed on pad A. Pressing Play does not start the automatic flight. You fly it.
 
