@@ -1,0 +1,22 @@
+Build started
+Document length unit: mm
+Aluminium density stored as 2670.0 on 'Density', scale 1.0
+Solids built
+Battery target 203.0 g, volume 101.67 cm3, now 203.0 g
+Stack target 34.0 g, volume 35.80 cm3, now 34.0 g
+Camera target 5.9 g, volume 7.22 cm3, now 5.9 g
+Motor_FL target 30.5 g, volume 12.85 cm3, now 30.5 g
+Motor_FR target 30.5 g, volume 12.85 cm3, now 30.5 g
+Motor_RR target 30.5 g, volume 12.85 cm3, now 30.5 g
+Motor_RL target 30.5 g, volume 12.85 cm3, now 30.5 g
+Prop_FL target 4.2 g, volume 0.11 cm3, now 4.2 g
+Prop_FR target 4.2 g, volume 0.11 cm3, now 4.2 g
+Prop_RR target 4.2 g, volume 0.11 cm3, now 4.2 g
+Prop_RL target 4.2 g, volume 0.11 cm3, now 4.2 g
+Joint GimbalPitch
+Mass 0.618 kg, CM x=0.26 y=-0.07 z=2.00 cm
+Wrote D:\Reusable-Booster\fusion\BuildableQuad-arm.dxf
+Wrote D:\Reusable-Booster\fusion\BuildableQuad.f3d
+Wrote D:\Reusable-Booster\fusion\BuildableQuad.step
+Wrote D:\Reusable-Booster\fusion\buildable-preview.png
+BUILD_OK

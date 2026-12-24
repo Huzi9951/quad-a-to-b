@@ -1,0 +1,13 @@
+{
+  "autodeskProduct": "Fusion",
+  "type": "addin",
+  "id": "b7e4c1a09f3d4c6e8a2b5d7f1c0e9a84",
+  "author": "Reusable Booster team",
+  "description": {
+    "": "Builds the manufacturable quad once, then turns itself off."
+  },
+  "version": "1.0.0",
+  "runOnStartup": true,
+  "supportedOS": "windows|mac",
+  "editEnabled": true
+}

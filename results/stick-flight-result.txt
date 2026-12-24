@@ -1,0 +1,2 @@
+disarmed y=0.08 throttle=0.00 pitch=25 dvz=2.04 up=1.00 pitchNow=0 rollNow=0 vx=1.57 rollRate=-7.53
+PASS
