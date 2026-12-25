@@ -39,6 +39,15 @@ public class FlightGuide : MonoBehaviour
 
         Vector3 position = transform.position;
         Vector3 velocity = Plant.Body.linearVelocity;
+        // A wind landing arrives leaning. Once the skids are down, stop
+        // the motors so that lean cannot drive the quad over.
+        if (Stage == Phase.Land && Plant.Grounded && Vector3.Dot(transform.up, Vector3.up) > 0.90f)
+        {
+            Plant.Cut();
+            Advance(position, velocity);
+            Plant.Step(Time.fixedDeltaTime);
+            return;
+        }
         Vector3 target = Target(position);
         Vector3 error = target - position;
         float dt = Time.fixedDeltaTime;

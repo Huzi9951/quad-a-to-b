@@ -4,9 +4,9 @@ An AI coding assistant in Cursor was used on this quad: the Fusion build script,
 
 ## What was re-run
 
-- Fusion wrote `fusion/BuildableQuad.f3d`, the STEP file, the arm DXF, and `fusion/buildable-build-log.txt`. The log ends in `BUILD_OK` and reports 0.618 kg.
-- Unity flew the automatic pad-to-pad test. The passing lines are in `results/quad-flight-result.txt`.
-- Unity flew the scripted hand-controller test. The passing line is in `results/stick-flight-result.txt`.
+- Fusion wrote `fusion/BuildableQuad.f3d`, the STEP file, the arm DXF, and `fusion/buildable-build-log.txt`. The log ends in `BUILD_OK` and reports 0.653 kg.
+- Unity imported the OBJ files Fusion exported, then flew the automatic pad-to-pad test. The passing lines are in `results/quad-flight-result.txt`.
+- The scripted hand-controller result in `results/stick-flight-result.txt` is from the earlier model. It was not re-run after the receiver, the video transmitter, and the wider landing gear were added.
 
 ## What is still an estimate
 

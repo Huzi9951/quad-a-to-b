@@ -7,7 +7,7 @@ using UnityEngine;
 /// </summary>
 public class QuadPlant : MonoBehaviour
 {
-    public const float MassKg = 0.643f;
+    public const float MassKg = 0.6652f;
     public const float Gravity = 9.80665f;
     public const float AirDensity = 1.225f;
     public const float PropRadius = 0.0659f;
@@ -92,16 +92,18 @@ public class QuadPlant : MonoBehaviour
             MotorLocal[1] * 0.7f + Vector3.up * 0.004f,
             MotorLocal[2] * 0.7f + Vector3.up * 0.004f,
             MotorLocal[3] * 0.7f + Vector3.up * 0.004f,
-            new Vector3(0f, 0.012f, 0f),
-            new Vector3(0f, 0.025f, 0f),
+            new Vector3(0f, 0.0145f, -0.008f),
+            new Vector3(0f, 0.030f, 0f),
             new Vector3(0f, 0.004f, 0f),
-            new Vector3(0f, 0.0425f, 0f),
+            new Vector3(0f, 0.0475f, 0f),
             new Vector3(0f, 0.0142f, 0f),
             new Vector3(0f, -0.035f, 0f),
             new Vector3(0f, -0.02f, 0.045f),
             new Vector3(0f, -0.024f, 0.05f),
             new Vector3(0f, -0.024f, 0.05f),
             new Vector3(0f, 0.01f, 0f),
+            new Vector3(-0.0225f, 0.004f, -0.0550f),
+            new Vector3(0f, 0.003f, -0.0475f),
         };
         float[] kg =
         {
@@ -109,8 +111,9 @@ public class QuadPlant : MonoBehaviour
             0.0042f, 0.0042f, 0.0042f, 0.0042f,
             0.0109f, 0.0109f, 0.0109f, 0.0109f,
             0.009375f, 0.009375f, 0.009375f, 0.009375f,
-            0.0566f, 0.0081f, 0.0006f, 0.203f, 0.034f, 0.0289f,
+            0.0697f, 0.0081f, 0.0006f, 0.203f, 0.034f, 0.0289f,
             0.0228f, 0.0132f, 0.0059f, 0.050f,
+            0.0022f, 0.0069f,
         };
 
         Vector3 com = Vector3.zero;

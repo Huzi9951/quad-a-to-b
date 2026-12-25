@@ -6,10 +6,6 @@ This repository is only that quad and that flight. It does not include the hoppe
 
 ![Fusion preview of the buildable quad](fusion/buildable-preview.png)
 
-The same solid in Unity, nose toward the camera:
-
-![The Fusion quad in Unity](results/unity-quad.png)
-
 ## What is in the repository
 
 | Path | What it is |
@@ -26,19 +22,20 @@ The same solid in Unity, nose toward the camera:
 | `unity/QuadFlight/Assets/Resources/BuildableQuad/` | The OBJ files Fusion exported, imported by Unity |
 | `results/quad-flight-result.txt` | The last automatic pad-to-pad test |
 | `results/stick-flight-result.txt` | The last scripted hand-controller test |
-| `results/unity-quad.png` | The Fusion solid, drawn in Unity |
 | `results/flight-shot.png` | A frame from the automatic flight |
 
 Unity's `Library`, `Logs`, and `UserSettings` folders are not in the repository. Unity rebuilds them the first time the project opens.
 
 ## The vehicle
 
-Motor diagonal 280 mm. Each motor centre is 140 mm from the middle. Flying mass in the simulation is 643 g. Fusion's drawn shells came out at 0.618 kg. The simulation uses the heavier figure on purpose.
+Motor diagonal 280 mm. Each motor centre is 140 mm from the middle. Flying mass in the simulation is 665.2 g. Fusion's drawn shells came out at 0.653 kg.
 
 - Arms: 3 mm carbon, laser-cut from the DXF. The DXF is already in millimetres. The spar starts at 46 mm and the motor centre is at 140 mm. Cut it as millimetres. Do not scale it by 10.
 - Body, battery pad, guards, landing gear, gimbal, and camera housing: PETG.
 - Motors: 4× iFlight XING2 2207 1750KV, Gemfan Hurricane 51466 V2, on 6S.
 - Stack: SpeedyBee F405 V4 and a 55 A 4-in-1 ESC, 30.5 × 30.5 mm holes.
+- Radio: RadioMaster RP1 V2 receiver and a RadioMaster Pocket ELRS transmitter.
+- Video: SpeedyBee TX800. The picture needs analog goggles. The quad can still fly line of sight without them.
 - Battery: Tattu R-Line V6 1300 mAh 6S.
 - Camera: Caddx Ratel 2, on a nose axle pitched 20° down.
 
@@ -55,13 +52,13 @@ iFlight's bench for this motor, Gemfan 51466, 6S:
 | 90% | 29.52 A | 1507 g |
 | 100% | 36.03 A | 1703 g |
 
-Hover for 643 g is about 161 g per motor, so hover sits near 28% throttle. Full throttle is about 10 times the weight.
+Hover for 665.2 g is about 166 g per motor, so hover sits near a quarter throttle. Full throttle is about 10 times the weight.
 
 ## Open the CAD
 
 1. Open `fusion/BuildableQuad.f3d` in Fusion 360.
 2. The STEP file is `fusion/BuildableQuad.step` if you need the solid outside Fusion.
-3. To rebuild from the script, copy `fusion/BuildableQuad/` into Fusion's add-ins folder (`%APPDATA%\Autodesk\Autodesk Fusion 360\API\AddIns\BuildableQuad` on Windows) and run the add-in. The archive already in this repository is the build from 16 December 2026.
+3. To rebuild from the script, copy `fusion/BuildableQuad/` into Fusion's add-ins folder (`%APPDATA%\Autodesk\Autodesk Fusion 360\API\AddIns\BuildableQuad` on Windows) and run the add-in. The archive already in this repository is the build from 25 December 2026.
 
 ## Open the flight
 
@@ -80,7 +77,7 @@ Mode 2 is the layout a SpeedyBee is normally set to. Left hand is throttle and y
 | --- | --- |
 | S | Lower the throttle. Hold it until the throttle reads 0 |
 | Space | Arm. It will not arm above 8% throttle |
-| W | Raise the throttle. It stays where you leave it. About 28% hovers |
+| W | Raise the throttle. It stays where you leave it. About a quarter throttle hovers |
 | Up arrow | Stick away. Nose down, and the quad moves forward |
 | Down arrow | Nose up |
 | Left / Right arrow | Roll |
@@ -110,12 +107,12 @@ The hand-controller test is the same command with `FlightBuild.BuildAndHandFly`.
 The last automatic run, saved in `results/quad-flight-result.txt`:
 
 ```
-wind 2 m/s  landed, 1.12 m from pad B, upright component 0.96, peak height 8.43 m, pack 0.85
-still air   landed, 0.85 m from pad B, upright component 0.98, peak height 8.48 m, pack 0.90
+wind 2 m/s  landed, 0.71 m from pad B, upright component 1.00, peak height 8.43 m, pack 0.86
+still air   landed, 0.84 m from pad B, upright component 1.00, peak height 8.48 m, pack 0.93
 PASS
 ```
 
-The wind landing is leaned about 16°. That is the lean a 2 m/s wind needs with this disk loading. The last hand-controller run climbed, pitched forward, levelled, drifted in the wind with the sticks centred, and rolled right when the stick asked it to.
+The wind approach leans about 16°. That is the lean a 2 m/s wind needs with this disk loading. Once the skids are down, the motors stop so that lean cannot roll the quad over. The last hand-controller run climbed, pitched forward, levelled, drifted in the wind with the sticks centred, and rolled right when the stick asked it to. That hand-controller run was on the earlier model.
 
 ## What the simulation applies
 
@@ -143,8 +140,8 @@ These are labeled in the build note. They were left as estimates because a made-
 - Ground effect is the single-rotor formula.
 - Betaflight's gyro filters, anti-gravity, and dynamic idle are not in the loop. This gyro is clean. A tune that is smooth here can still buzz on the real board.
 - The blades are rigid, the motors do not heat up, and the Gemfan aerofoil is not modelled.
-- Weigh the finished quad. Wire, the battery strap, and the capacitor are not all in the 643 g.
+- Weigh the finished quad. Wire, the battery strap, and the capacitor are not all in the 665.2 g.
 
 ## Before a real flight
 
-Read [`docs/drone-build.md`](docs/drone-build.md) for the assembly order. Put the real motor on the arm before cutting a second set: the product page gives a 16 × 16 mm hole pattern, and one manual gives a 16 mm pitch circle. Weigh the arms, the printed parts, the strap, and the capacitor, and compare that mass with 643 g. Fit propellers only after the motor directions match the mixer: front-left and rear-right spin counter-clockwise when seen from above.
+Read [`docs/drone-build.md`](docs/drone-build.md) for the assembly order. Put the real motor on the arm before cutting a second set: the product page gives a 16 × 16 mm hole pattern, and one manual gives a 16 mm pitch circle. Weigh the arms, the printed parts, the strap, and the capacitor, and compare that mass with 665.2 g. Bind the RP1 to the Pocket, and check each motor's direction with the propellers off. Fit propellers only after the motor directions match the mixer: front-left and rear-right spin counter-clockwise when seen from above.

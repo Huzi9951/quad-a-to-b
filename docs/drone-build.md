@@ -40,7 +40,7 @@ The same table does not list rpm. The flight model says how it estimates torque 
 - 4× Gemfan Hurricane 51466 V2 (two clockwise, two counter-clockwise).
 - Diameter 131.8 mm, pitch 3.6 in, three blades, polycarbonate, 4.2 g, hub thickness 6.8 mm, M5 bore.
 - Page: [Gemfan Hurricane 51466 V2](https://www.gemfanhobby.com/hurricane-51466-v2-pc-3-blade.html).
-- The ring guard is not from Gemfan. Its inner radius is half of 131.8 mm plus a 4 mm tip gap, so the inner diameter is 139.8 mm. The blades in the CAD are that disc and hub, not Gemfan's aerofoil. Gemfan does not publish the blade sections.
+- The ring guard is not from Gemfan. Its inner radius is half of 131.8 mm plus a 4 mm tip gap, so the inner diameter is 139.8 mm. The blades in the CAD use the published diameter, hub thickness, and M5 bore. They are not Gemfan's aerofoil. Gemfan does not publish the blade sections.
 
 ### Flight stack
 
@@ -49,9 +49,14 @@ The same table does not list rpm. The flight model says how it estimates torque 
 - Holes: 30.5 × 30.5 mm, Ø4 mm, on both boards.
 - Power 3S to 6S. Protocol DShot300 or DShot600. The kit includes a 1000 µF low-ESR capacitor. Its mass is not on the manual, so it is not in the flying-mass total. Weigh it and add it.
 - SpeedyBee's own shop page listed this stack as discontinued when the drawing was made. The bay is the ordinary 30.5 mm pattern. Another stack with 30.5 × 30.5 mm holes and a similar envelope fits the same standoffs. Do not redraw the arms for that swap.
-- Manual: [SpeedyBee F405 V4 stack manual](https://www.kenixtech.com/assets/images/shop/Speedybee/Fc/SpeedyBee%20F405%20V4%2030x30%20Flight%20Controller/SpeedyBee_F405_V4_Stack_Manual_EN.pdf).
+- Manual: [SpeedyBee F405 V4 stack manual](https://www.flyingtech.co.uk/wp-content/uploads/2024/02/SpeedyBee_F405_V4_Stack_Manual_EN.pdf).
+- The stack has no receiver. Fit a RadioMaster RP1 V2: 13 × 11 × 3 mm, 2.2 g with the antenna, CRSF, 5 V. Solder RX, TX, 5V, and G to the flight controller UART2 pads, RX to T2 and TX to R2. Antenna cable 65 mm, T crossbar 55 mm. Manual: [RP1 V2](https://www.rotorama.com/assets/docs/06f91080cbceddcd26fc37f74e4abdf3/47604-1/radiomaster-rp1-v2-manual-en.pdf).
+- The radio is a RadioMaster Pocket ELRS, Mode 2, 288 g without the two 18650 cells. The cells are not included. Manual: [Pocket ELRS](https://www.rotorama.com/assets/docs/63a13cba3f066c8fedf39d0a1149e203/44365-1/radiomaster-pocket-elrs-manual-en_6ad1f4eeedd8a.pdf).
+- The Ratel 2 is an analog camera. It does not send a picture by itself. Fit a SpeedyBee TX800: 28 × 28 mm, 20 × 20 mm mounting, 5.6 g without the antenna, 6.9 g with the heatsink and antenna. The manual does not publish the thickness, so the CAD plate is the footprint only. Wire camera video to the flight controller, and the TX800 to 5 V, ground, video, and an IRC pad. Manual: [TX800](https://www.flyingtech.co.uk/wp-content/uploads/2024/01/TX800-manual-EN1.pdf).
+- Seeing that picture needs analog 5.8 GHz goggles. The quad can still fly line of sight without them.
+- The stack kit includes a Chengx 1000 µF 35 V capacitor and a 70 mm XT60 cable. The manual does not publish the capacitor size or the XT60 housing, so neither is drawn. Solder the capacitor across the ESC battery pads, stripe to negative.
 
-The Ø4 mm holes are the board holes. Use the M3 screws and grommets that come with the stack. The 18.3 mm envelope already includes the gap between the two boards, so the frame only has four short feet, Ø6 mm and 4 mm tall, under that stack. Four M3×25 screws pass through the boards into the feet.
+The Ø4 mm holes are the board holes. Use the M3 screws and grommets that come with the stack. The 18.3 mm envelope already includes the gap between the two boards, so the frame only has four short feet, Ø6 mm and 4 mm tall, under that stack. The kit M3×30 screws are too long for this stack and will hit the battery pad. Use a screw that clamps the stack and stops in the foot.
 
 ### Battery
 
@@ -77,9 +82,9 @@ Motor diagonal 280 mm. Each motor centre is 140 mm from the middle. Adjacent mot
 - Arms: 3 mm carbon plate, laser-cut from `fusion/BuildableQuad-arm.dxf`. Four identical arms. A printed arm will not survive a 5-inch propeller. Carbon density used for the mass estimate is 1.55 g/cm³, a typical laminate figure, not a weighed sheet. Weigh the cut arms.
 - Body, battery pad, standoffs, ring guards, landing gear, gimbal, and camera housing: PETG, 1.27 g/cm³, the usual filament density. Print the body and the skids at 0.2 mm layers, four perimeters, 30% infill. Print the guards with five perimeters. Weigh them. The estimate assumes solid shells of the drawn thickness, so a sparse infill will come out lighter.
 - Arm outline: spar 12 mm wide from 46 mm to 122 mm radius, then a pad 32 mm wide out to 158 mm. Six Ø3.2 mm holes: four on the 16 × 16 mm motor pattern, two at the root.
-- Body: outer 100 × 96 × 24 mm, walls and floor 2.5 mm, open top. The stack sits inside on the standoffs. The battery pad is the lid.
+- Body: outer 116 × 96 mm, walls 29 mm tall, floor 2.5 mm, open top. The rear is longer than the nose so the receiver and the video transmitter sit behind the stack. The stack sits on the 4 mm feet. The battery pad is the lid, and it clears the stack screw heads.
 - Root joint: M3×12 screw down through the carbon and the floor, with an M3 nut under the floor. Two screws per arm.
-- Landing gear: four Ø7 mm struts, 70 mm tall, and two skids, 150 × 8 × 5 mm.
+- Landing gear: four Ø7 mm struts, 70 mm tall, and two skids, 150 × 8 × 5 mm. The skids are 100 mm apart. The earlier 64 mm track tipped the quad on a windy landing after the battery was raised.
 - Guards: inner radius 69.9 mm, outer radius 72.5 mm, 6 mm tall, with two ribs under the propeller disc.
 
 ### Screws in the model
@@ -88,7 +93,7 @@ These are simplified cylinders at the steel density 7.85 g/cm³, not a weighed f
 
 - 16× M3×10, motor bag, heads under the carbon pad.
 - 8× M3×12, arm to floor.
-- 4× M3×25, stack to the feet.
+- 4× stack screws. The kit includes M3×30 screws. On this stack those are too long: from the flight-controller top they reach the battery pad. Use a screw that clamps the 18.3 mm stack and stops in the foot. The model draws a 25 mm screw.
 - 8× M3 nuts, under the floor. An M3 nut is ISO 4032: 5.5 mm across flats, 2.4 mm thick. The model uses a cylinder on the circumscribed diameter.
 - 1× M3×12, gimbal clamp.
 - 2× M2×6, camera side screws.
@@ -105,8 +110,10 @@ Catalogue masses are from the pages above. Structure masses are volume times the
 | SpeedyBee stack | 34.0 g |
 | Tattu R-Line V6 1300 6S | 203.0 g |
 | Caddx Ratel 2 | 5.9 g |
+| RadioMaster RP1 V2 with antenna | 2.2 g |
+| SpeedyBee TX800 with heatsink and antenna | 6.9 g |
 | Four carbon arms | 37.5 g |
-| Printed body | 56.6 g |
+| Printed body | 69.7 g |
 | Battery pad | 8.1 g |
 | Stack feet | 0.6 g |
 | Four guards | 43.6 g |
@@ -114,13 +121,13 @@ Catalogue masses are from the pages above. Structure masses are volume times the
 | Gimbal | 22.8 g |
 | Camera housing | 13.2 g |
 | Simplified steel screws and nuts | 50.0 g |
-| **Flying mass** | **643.0 g** |
+| **Flying mass** | **665.2 g** |
 
-Not in that 643.0 g: the ESC capacitor, the battery strap, and any lead you add. Weigh those and add them before a real flight.
+Not in that 665.2 g: the ESC capacitor, the battery strap, and any lead you add. Weigh those and add them before a real flight.
 
-Hover is 643 g on four motors, about 161 g each. The bench gives 588 g at half throttle, so hover is near a quarter throttle and the quad has climb margin. The Unity project uses this 643.0 g, not the solid CAD mass.
+Hover is 665.2 g on four motors, about 166 g each. The bench gives 588 g at half throttle, so hover is near a quarter throttle and the quad has climb margin. The Unity project uses this 665.2 g. Fusion's shells came out at 653 g.
 
-After Fusion builds, the log prints the model's mass. The build on 16 December 2026 reported 0.618 kg. That is the drawn shells, a little under the 0.643 kg line-item estimate, because a few ribs and screw heads are smaller than the cylinders used in the table. Several kilograms would mean a part was still a solid brick. The flight sim uses the 0.643 kg estimate, which is the heavier of the two, so it does not take off on a mass the parts cannot reach.
+After Fusion builds, the log prints the model's mass. The build on 24 December 2026 reported 0.653 kg. That is the drawn shells, close to the 0.6652 kg line-item estimate. Several kilograms would mean a part was still a solid brick. The flight sim uses the 0.6652 kg estimate, which includes the longer body, the receiver, and the video transmitter.
 
 ## How it goes together
 
@@ -128,7 +135,7 @@ After Fusion builds, the log prints the model's mass. The build on 16 December 2
 2. Print the body, pad, standoffs, guards, skids, gimbal, and housing in PETG.
 3. Bolt each arm to the floor with two M3×12 screws and nuts.
 4. Screw each motor on from below with the four M3×10 screws in the bag. Do not fit propellers yet.
-5. Stand the stack on the four standoffs with M3×20 screws. Solder the motor leads to M1–M4, front-left, front-right, rear-right, rear-left, and fit the capacitor across the battery pads as the stack manual shows.
+5. Stand the ESC on the four standoffs, then the flight controller above it, with the stack screws. Solder the motor leads to the ESC motor pads, front-left, front-right, rear-right, rear-left. Solder the capacitor across the ESC battery pads. Solder the RP1 to UART2 and the TX800 to 5 V, ground, video, and IRC. Bind the RP1 to the Pocket before the propellers go on.
 6. Strap the battery on the pad. Plug XT60 only when the props are off.
 7. Fit the Ratel 2 in the housing with two M2 screws, set the axle to 20° down, and tighten the M3 clamp.
 8. Fit the rings.
@@ -136,7 +143,7 @@ After Fusion builds, the log prints the model's mass. The build on 16 December 2
 
 ## Flight model, and what it is not
 
-`unity/QuadFlight` flies this mass from pad A to pad B, 40 m away, with gravity on. The visible quad is the OBJ Fusion exported from `fusion/BuildableQuad.f3d`. Unity imports that file. The imported model is turned so Fusion's nose, +X, is Unity's nose, +Z. The flying mass stays 643 g. Nothing in the controller writes the rigid body's velocity. Each motor pushes at its own position.
+`unity/QuadFlight` flies this mass from pad A to pad B, 40 m away, with gravity on. The visible quad is the OBJ Fusion exported from `fusion/BuildableQuad.f3d`. Unity imports that file. The imported model is turned so Fusion's nose, +X, is Unity's nose, +Z. The flying mass stays 665.2 g. Nothing in the controller writes the rigid body's velocity. Each motor pushes at its own position. On landing, once the skids are down and the quad is still upright, the motors stop so the wind lean cannot roll it over.
 
 - Thrust and current come from the bench table above. From 0 to 50% the curve is extended with the square of throttle, anchored at the 50% point, because the table starts at 50%. A 5% interference factor then cuts the thrust, as a stand-in for the four propellers working in each other's air. It is labeled as that stand-in, not as a measured installation loss.
 - Both thrust and current scale with the square of (pack voltage / 25.2 V). 25.2 V is the full 6S voltage the motor's peak figures are quoted at.
@@ -192,5 +199,5 @@ These are still not the same as flying the real quad:
 - Ground effect is the single-rotor formula, clamped.
 - Betaflight's gyro filters, D-term filters, anti-gravity, and dynamic idle are not in the loop. A real gyro is noisy. This one is clean, so a tune that looks fine here can still buzz on the real board.
 - The blades are rigid, the motors do not get hot, and the Gemfan aerofoil is not in the model. Unity is not solving the airflow.
-- The finished quad has to be weighed. The sim uses 643 g. Fusion's shells came out at 618 g. Wire, the strap, and the capacitor are extra, and their masses are not all published.
+- The finished quad has to be weighed. The sim uses 665.2 g. Fusion's shells came out at 653 g. Wire, the strap, and the capacitor are extra, and their masses are not all published.
 - The automatic flight from pad A to pad B is not inside the SpeedyBee. That stack has no GPS. In real life a person flies it with the sticks, unless a position sensor is added.

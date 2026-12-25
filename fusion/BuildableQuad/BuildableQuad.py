@@ -18,6 +18,9 @@ ARCHIVE = r"D:\Reusable-Booster\fusion\BuildableQuad.f3d"
 STEP = r"D:\Reusable-Booster\fusion\BuildableQuad.step"
 DXF = r"D:\Reusable-Booster\fusion\BuildableQuad-arm.dxf"
 PREVIEW = r"D:\Reusable-Booster\fusion\buildable-preview.png"
+PREVIEW_TOP = r"D:\Reusable-Booster\fusion\buildable-preview-top.png"
+PREVIEW_BAY = r"D:\Reusable-Booster\fusion\buildable-preview-bay.png"
+PREVIEW_PROP = r"D:\Reusable-Booster\fusion\buildable-preview-prop.png"
 MANIFEST = os.path.join(
     os.environ.get("APPDATA", ""),
     r"Autodesk\Autodesk Fusion 360\API\AddIns\BuildableQuad\BuildableQuad.manifest",
@@ -187,13 +190,15 @@ def largest_profile(sketch):
     return best
 
 
-def extrude_profile(comp, name, profile, height_cm, operation, up=True):
+def extrude_profile(comp, name, profile, height_cm, operation, up=True, participants=None):
     ext_input = comp.features.extrudeFeatures.createInput(profile, operation)
     distance = adsk.fusion.DistanceExtentDefinition.create(
         adsk.core.ValueInput.createByReal(abs(height_cm))
     )
     direction = UP if up else DOWN
     ext_input.setOneSideExtent(distance, direction)
+    if participants:
+        ext_input.participantBodies = participants
     feature = comp.features.extrudeFeatures.add(ext_input)
     feature.name = name
     return feature
@@ -209,6 +214,13 @@ def solid(comp, name, sketch, height_cm, up=True):
 def cut_circles(comp, name, sketch, depth_cm):
     if sketch.profiles.count < 1:
         raise RuntimeError(name + " has no hole profile")
+    # A cut with no participant list can remove overlapping bodies in
+    # other components. The guard bore did that to the propeller.
+    participants = []
+    for index in range(comp.bRepBodies.count):
+        participants.append(comp.bRepBodies.item(index))
+    if not participants:
+        raise RuntimeError(name + " has no body to cut")
     for index in range(sketch.profiles.count):
         extrude_profile(
             comp,
@@ -217,6 +229,7 @@ def cut_circles(comp, name, sketch, depth_cm):
             depth_cm,
             CUT,
             up=False,
+            participants=participants,
         )
 
 
@@ -332,49 +345,100 @@ def hide_sketches(comp, seen):
 
 
 def build_body(comp):
+    # Rear wall is moved back so the 28 mm video transmitter and the
+    # receiver fit behind the stack. Floor stays 2.5 mm. The walls rise
+    # to 26 mm so the 18.3 mm stack on the 4 mm feet clears the lid.
     outer = begin_sketch(comp, "Body", 0.0)
-    add_rect(outer, -5.0, -4.8, 5.0, 4.8)
-    solid(comp, "Body", outer, 2.4, up=True)
-    cavity = begin_sketch(comp, "Cavity", 2.4)
-    add_rect(cavity, -4.75, -4.55, 4.75, 4.55)
-    cut_circles(comp, "Cavity", cavity, 2.15)
-    pad = begin_sketch(comp, "Battery pad", 2.4)
-    add_rect(pad, -4.0, -2.1, 4.0, 2.1)
-    solid(comp, "Battery pad", pad, 0.2, up=True)
-    slots = begin_sketch(comp, "Strap slots", 2.6)
-    add_rect(slots, -1.1, -1.95, 1.1, -1.55)
-    add_rect(slots, -1.1, 1.55, 1.1, 1.95)
-    cut_circles(comp, "Strap slots", slots, 0.2)
+    add_rect(outer, -6.6, -4.8, 5.0, 4.8)
+    solid(comp, "Body", outer, 2.90, up=True)
+    cavity = begin_sketch(comp, "Cavity", 2.90)
+    add_rect(cavity, -6.35, -4.55, 4.75, 4.55)
+    cut_circles(comp, "Cavity", cavity, 2.65)
     for x_cm, y_cm in ((-1.525, -1.525), (-1.525, 1.525), (1.525, -1.525), (1.525, 1.525)):
         cylinder(comp, "Stack foot", x_cm, y_cm, 0.25, 0.30, 0.40, up=True)
-    slot = begin_sketch(comp, "Lead slot", 2.2)
-    add_rect(slot, -5.1, -0.9, -4.6, 0.9)
+    slot = begin_sketch(comp, "Lead slot", 2.70)
+    add_rect(slot, -6.7, -0.9, -6.2, 0.9)
     cut_circles(comp, "Lead slot", slot, 1.0)
 
 
+def build_pad(comp):
+    pad = begin_sketch(comp, "Battery pad", 2.90)
+    add_rect(pad, -4.0, -2.1, 4.0, 2.1)
+    solid(comp, "Battery pad", pad, 0.2, up=True)
+    slots = begin_sketch(comp, "Strap slots", 3.10)
+    add_rect(slots, -1.1, -1.95, 1.1, -1.55)
+    add_rect(slots, -1.1, 1.55, 1.1, 1.95)
+    cut_circles(comp, "Strap slots", slots, 0.2)
+
+
 def build_battery(comp):
-    sketch = begin_sketch(comp, "Battery", 2.6)
+    sketch = begin_sketch(comp, "Battery", 3.10)
     add_rect(sketch, -3.9, -1.975, 3.9, 1.975)
     solid(comp, "Battery", sketch, 3.3, up=True)
+    # XT60 cable in the kit is 70 mm. The housing size is not published,
+    # so this is the lead only, from the rear slot toward the ESC.
+    lead = begin_sketch(comp, "XT60 lead", 2.15)
+    add_rect(lead, -6.3, -0.25, -2.4, 0.25)
+    solid(comp, "XT60 lead", lead, 0.35, up=True)
 
 
 def build_stack(comp):
-    plate = begin_sketch(comp, "Stack", 0.50)
-    add_rect(plate, -2.28, -2.20, 2.28, 2.20)
+    # ESC below, flight controller above. Sizes are the stack manual.
+    # 8.0 + 2.5 + 7.8 = 18.3 mm, the published stack height.
+    # The ESC sits on the 4 mm feet, so its underside is at 6.5 mm.
+    esc = begin_sketch(comp, "ESC", 0.65)
+    add_rect(esc, -2.28, -2.20, 2.28, 2.20)
     for x_cm in (-1.525, 1.525):
         for y_cm in (-1.525, 1.525):
-            add_circle(plate, x_cm, y_cm, 0.20)
-    solid(comp, "Stack", plate, 1.83, up=True)
+            add_circle(esc, x_cm, y_cm, 0.20)
+    solid(comp, "ESC", esc, 0.80, up=True)
+    fc = begin_sketch(comp, "Flight controller", 1.70)
+    add_rect(fc, -1.97, -2.08, 1.97, 2.08)
+    for x_cm in (-1.525, 1.525):
+        for y_cm in (-1.525, 1.525):
+            add_circle(fc, x_cm, y_cm, 0.20)
+    solid(comp, "Flight controller", fc, 0.78, up=True)
+    # The kit cable between the boards is 15 mm. Connector size is not
+    # published, so this is a short link in the 2.5 mm gap only.
+    link = begin_sketch(comp, "FC ESC cable", 1.45)
+    add_rect(link, 1.70, -0.40, 2.10, 0.40)
+    solid(comp, "FC ESC cable", link, 0.25, up=True)
+
+
+def build_receiver(comp):
+    # RadioMaster RP1 V2: 13 x 11 x 3 mm, on the rear-left floor.
+    # The T antenna is 65 mm of cable and a 55 mm crossbar, kept
+    # outside the rear wall and clear of the propellers.
+    board = begin_sketch(comp, "Receiver", 0.25)
+    add_rect(board, -6.15, 1.70, -4.85, 2.80)
+    solid(comp, "Receiver", board, 0.30, up=True)
+    cable = begin_sketch(comp, "Rx antenna cable", 0.40)
+    add_rect(cable, -6.80, 2.15, -6.15, 2.35)
+    solid(comp, "Rx antenna cable", cable, 0.08, up=True)
+    cross = begin_sketch(comp, "Rx antenna", 0.40)
+    add_rect(cross, -6.90, -0.50, -6.70, 5.00)
+    solid(comp, "Rx antenna", cross, 0.08, up=True)
+
+
+def build_vtx(comp):
+    # SpeedyBee TX800 footprint is 28 x 28 mm, on the rear floor
+    # behind the stack. The manual does not publish the thickness,
+    # so this plate is the footprint only.
+    board = begin_sketch(comp, "VTX", 0.25)
+    add_rect(board, -6.15, -1.40, -3.35, 1.40)
+    solid(comp, "VTX", board, 0.10, up=True)
 
 
 def build_gear(comp):
     struts = begin_sketch(comp, "Struts", 0.0)
-    for x_cm, y_cm in ((-3.2, -3.2), (-3.2, 3.2), (3.2, -3.2), (3.2, 3.2)):
+    # Track widened from 64 mm to 100 mm. The battery sits higher now,
+    # and the old track tipped the quad over on a windy landing.
+    for x_cm, y_cm in ((-3.2, -5.0), (-3.2, 5.0), (3.2, -5.0), (3.2, 5.0)):
         add_circle(struts, x_cm, y_cm, 0.35)
     solid(comp, "Struts", struts, 7.0, up=False)
     skids = begin_sketch(comp, "Skids", -7.0)
-    add_rect(skids, -7.5, -3.6, 7.5, -2.8)
-    add_rect(skids, -7.5, 2.8, 7.5, 3.6)
+    add_rect(skids, -7.5, -5.4, 7.5, -4.6)
+    add_rect(skids, -7.5, 4.6, 7.5, 5.4)
     solid(comp, "Skids", skids, 0.5, up=False)
 
 
@@ -459,15 +523,18 @@ def blade_points(angle_deg, sweep):
     angle = math.radians(angle_deg)
     direction = (math.cos(angle), math.sin(angle))
     side = (-math.sin(angle), math.cos(angle))
-    root = 0.85
+    # Root sits inside the hub so the blade joins the hub. Chord is a
+    # drawing stand-in. Gemfan does not publish the blade section.
+    root = 0.40
     tip = 6.567
     half = 0.55
+    tip_half = 0.28
     shift = sweep
     points = []
     for radius, offset in (
         (root, -half),
-        (tip, -half + shift),
-        (tip, half + shift),
+        (tip, -tip_half + shift),
+        (tip, tip_half + shift),
         (root, half),
     ):
         points.append(
@@ -490,7 +557,42 @@ def build_prop(comp, clockwise):
     for index, angle in enumerate((0.0, 120.0, 240.0)):
         sketch = begin_sketch(comp, "Blade {}".format(index + 1), 2.70)
         add_polygon(sketch, blade_points(angle, sweep))
-        solid(comp, "Blade {}".format(index + 1), sketch, 0.12, up=True)
+        # Join the blade to the hub. A new body here left the blades
+        # as separate shells that the preview did not show.
+        extrude_profile(
+            comp,
+            "Blade {}".format(index + 1),
+            largest_profile(sketch),
+            0.12,
+            JOIN,
+            up=True,
+        )
+    if comp.bRepBodies.count > 1:
+        tools = adsk.core.ObjectCollection.create()
+        for index in range(1, comp.bRepBodies.count):
+            tools.add(comp.bRepBodies.item(index))
+        combine = comp.features.combineFeatures.createInput(
+            comp.bRepBodies.item(0), tools
+        )
+        combine.operation = JOIN
+        combine.isKeepToolBodies = False
+        comp.features.combineFeatures.add(combine)
+    volume = 0.0
+    for index in range(comp.bRepBodies.count):
+        body = comp.bRepBodies.item(index)
+        volume += body.physicalProperties.volume
+        log(
+            "Prop body {} volume {:.3f} cm3".format(
+                index, body.physicalProperties.volume
+            )
+        )
+    log("Prop volume {:.2f} cm3, bodies {}".format(volume, comp.bRepBodies.count))
+    if volume < 1.0 or comp.bRepBodies.count != 1:
+        raise RuntimeError(
+            "Propeller volume {:.2f} cm3, bodies {}".format(
+                volume, comp.bRepBodies.count
+            )
+        )
 
 
 def build_guard(comp):
@@ -500,10 +602,16 @@ def build_guard(comp):
     inner = begin_sketch(comp, "Guard bore", 3.10)
     add_circle(inner, 14.0, 0.0, 6.99)
     cut_circles(comp, "Guard bore", inner, 0.60)
-    for name, x0, x1 in (("Inner rib", 7.01, 12.0), ("Outer rib", 16.0, 20.99)):
+    for name, x0, x1 in (("Inner rib", 7.01, 12.0), ("Outer rib", 16.0, 21.10)):
         rib = begin_sketch(comp, name, 0.55)
         add_rect(rib, x0, -0.20, x1, 0.20)
         solid(comp, name, rib, 0.40, up=True)
+    # The ring sat above the ribs with a gap. These posts join the
+    # ring to the ribs so the guard is one printed part.
+    for name, x0, x1 in (("Inner post", 6.85, 7.20), ("Outer post", 20.80, 21.15)):
+        post = begin_sketch(comp, name, 0.55)
+        add_rect(post, x0, -0.20, x1, 0.20)
+        solid(comp, name, post, 2.05, up=True)
 
 
 def add_fasteners(comp, angle):
@@ -519,13 +627,21 @@ def add_fasteners(comp, angle):
         cylinder(comp, "Arm nut", x_cm, y_cm, -0.48, 0.32, 0.24, True)
     x_cm, y_cm = world_xy(14.0, 0.0, angle)
     cylinder(comp, "Prop nut", x_cm, y_cm, 3.155, 0.40, 0.47, True)
+    # Motor leads are 160 mm, 20 AWG. The three leads are drawn as one
+    # 2 mm bundle along the arm, from the motor pad to the body.
+    lead = begin_sketch(comp, "Motor leads", 0.55)
+    corners = []
+    for lx, ly in ((5.2, -0.10), (12.6, -0.10), (12.6, 0.10), (5.2, 0.10)):
+        corners.append(world_xy(lx, ly, angle))
+    add_polygon(lead, corners)
+    solid(comp, "Motor leads", lead, 0.20, up=True)
 
 
 def add_stack_screws(comp):
     for x_cm in (-1.525, 1.525):
         for y_cm in (-1.525, 1.525):
-            cylinder(comp, "Stack screw head", x_cm, y_cm, 2.33, 0.28, 0.30, True)
-            cylinder(comp, "Stack screw", x_cm, y_cm, -0.17, 0.15, 2.50, True)
+            cylinder(comp, "Stack screw head", x_cm, y_cm, 2.48, 0.28, 0.30, True)
+            cylinder(comp, "Stack screw", x_cm, y_cm, -0.05, 0.15, 2.53, True)
 
 
 def add_clamp_screw(comp):
@@ -578,10 +694,16 @@ def build():
     air = air_occ.component
     body = new_component(air, "Body")
     build_body(body.component)
+    pad = new_component(air, "BatteryPad")
+    build_pad(pad.component)
     battery = new_component(air, "Battery")
     build_battery(battery.component)
     stack = new_component(air, "Stack")
     build_stack(stack.component)
+    receiver = new_component(air, "Receiver")
+    build_receiver(receiver.component)
+    vtx = new_component(air, "VTX")
+    build_vtx(vtx.component)
     gear = new_component(air, "LandingGear")
     build_gear(gear.component)
     gimbal = new_component(air, "Gimbal")
@@ -615,10 +737,37 @@ def build():
         prop = new_component(air, "Prop_" + suffix, z_rotation(angle))
         build_prop(prop.component, clockwise)
         props.append(prop)
+        volume = 0.0
+        for index in range(prop.component.bRepBodies.count):
+            volume += prop.component.bRepBodies.item(index).physicalProperties.volume
+        log("Before guard {} volume {:.3f} cm3".format(suffix, volume))
         guard = new_component(air, "Guard_" + suffix, z_rotation(angle))
         build_guard(guard.component)
         guards.append(guard)
+        volume = 0.0
+        for index in range(prop.component.bRepBodies.count):
+            volume += prop.component.bRepBodies.item(index).physicalProperties.volume
+        log("After guard {} volume {:.3f} cm3".format(suffix, volume))
         add_fasteners(hardware.component, angle)
+        volume = 0.0
+        for index in range(prop.component.bRepBodies.count):
+            volume += prop.component.bRepBodies.item(index).physicalProperties.volume
+        log(
+            "After station {} volume {:.3f} cm3 bodies {}".format(
+                suffix, volume, prop.component.bRepBodies.count
+            )
+        )
+    for prop in props:
+        volume = 0.0
+        for index in range(prop.component.bRepBodies.count):
+            volume += prop.component.bRepBodies.item(index).physicalProperties.volume
+        log(
+            "After fasteners {} volume {:.3f} cm3 bodies {}".format(
+                prop.component.name, volume, prop.component.bRepBodies.count
+            )
+        )
+        if volume < 1.0:
+            raise RuntimeError(prop.component.name + " lost its blades")
     add_stack_screws(hardware.component)
     clamp = new_component(air, "ClampScrew")
     add_clamp_screw(clamp.component)
@@ -629,6 +778,7 @@ def build():
     steel = material_of(app, design, "Fastener steel", 7850.0)
     for comp in (
         body.component,
+        pad.component,
         gear.component,
         gimbal.component,
         housing.component,
@@ -642,10 +792,20 @@ def build():
     paint(clamp.component, steel)
     force_mass(app, design, battery.component, 203.0)
     force_mass(app, design, stack.component, 34.0)
+    force_mass(app, design, receiver.component, 2.2)
+    force_mass(app, design, vtx.component, 6.9)
     force_mass(app, design, camera.component, 5.9)
     for motor in motors:
         force_mass(app, design, motor.component, 30.5)
     for prop in props:
+        volume = 0.0
+        for index in range(prop.component.bRepBodies.count):
+            volume += prop.component.bRepBodies.item(index).physicalProperties.volume
+        log(
+            "Before mass {} volume {:.3f} cm3 bodies {}".format(
+                prop.component.name, volume, prop.component.bRepBodies.count
+            )
+        )
         force_mass(app, design, prop.component, 4.2)
 
     try:
@@ -710,3 +870,31 @@ def build():
     adsk.doEvents()
     viewport.saveAsImageFile(PREVIEW, 1600, 1000)
     log("Wrote " + PREVIEW)
+
+    view.viewOrientation = adsk.core.ViewOrientations.TopViewOrientation
+    viewport.camera = view
+    viewport.fit()
+    adsk.doEvents()
+    viewport.saveAsImageFile(PREVIEW_TOP, 1600, 1000)
+    log("Wrote " + PREVIEW_TOP)
+
+    battery.isLightBulbOn = False
+    pad.isLightBulbOn = False
+    view.viewOrientation = adsk.core.ViewOrientations.IsoTopRightViewOrientation
+    viewport.camera = view
+    viewport.fit()
+    adsk.doEvents()
+    viewport.saveAsImageFile(PREVIEW_BAY, 1600, 1000)
+    log("Wrote " + PREVIEW_BAY)
+    battery.isLightBulbOn = True
+    pad.isLightBulbOn = True
+
+    close = viewport.camera
+    close.isSmoothTransition = False
+    close.eye = adsk.core.Point3D.create(16.0, 12.0, 10.0)
+    close.target = adsk.core.Point3D.create(9.9, 9.9, 2.8)
+    close.upVector = adsk.core.Vector3D.create(0, 0, 1)
+    viewport.camera = close
+    adsk.doEvents()
+    viewport.saveAsImageFile(PREVIEW_PROP, 1600, 1000)
+    log("Wrote " + PREVIEW_PROP)

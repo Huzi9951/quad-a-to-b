@@ -1,22 +1,55 @@
 Build started
 Document length unit: mm
 Aluminium density stored as 2670.0 on 'Density', scale 1.0
+Prop body 0 volume 2.669 cm3
+Prop volume 2.67 cm3, bodies 1
+Before guard FL volume 2.669 cm3
+After guard FL volume 2.669 cm3
+After station FL volume 2.669 cm3 bodies 1
+Prop body 0 volume 2.669 cm3
+Prop volume 2.67 cm3, bodies 1
+Before guard FR volume 2.669 cm3
+After guard FR volume 2.669 cm3
+After station FR volume 2.669 cm3 bodies 1
+Prop body 0 volume 2.669 cm3
+Prop volume 2.67 cm3, bodies 1
+Before guard RR volume 2.669 cm3
+After guard RR volume 2.669 cm3
+After station RR volume 2.669 cm3 bodies 1
+Prop body 0 volume 2.669 cm3
+Prop volume 2.67 cm3, bodies 1
+Before guard RL volume 2.669 cm3
+After guard RL volume 2.669 cm3
+After station RL volume 2.669 cm3 bodies 1
+After fasteners Prop_FL volume 2.669 cm3 bodies 1
+After fasteners Prop_FR volume 2.669 cm3 bodies 1
+After fasteners Prop_RR volume 2.669 cm3 bodies 1
+After fasteners Prop_RL volume 2.669 cm3 bodies 1
 Solids built
-Battery target 203.0 g, volume 101.67 cm3, now 203.0 g
-Stack target 34.0 g, volume 35.80 cm3, now 34.0 g
+Battery target 203.0 g, volume 102.36 cm3, now 203.0 g
+Stack target 34.0 g, volume 28.12 cm3, now 34.0 g
+Receiver target 2.2 g, volume 0.53 cm3, now 2.2 g
+VTX target 6.9 g, volume 0.78 cm3, now 6.9 g
 Camera target 5.9 g, volume 7.22 cm3, now 5.9 g
-Motor_FL target 30.5 g, volume 12.85 cm3, now 30.5 g
-Motor_FR target 30.5 g, volume 12.85 cm3, now 30.5 g
-Motor_RR target 30.5 g, volume 12.85 cm3, now 30.5 g
-Motor_RL target 30.5 g, volume 12.85 cm3, now 30.5 g
-Prop_FL target 4.2 g, volume 0.11 cm3, now 4.2 g
-Prop_FR target 4.2 g, volume 0.11 cm3, now 4.2 g
-Prop_RR target 4.2 g, volume 0.11 cm3, now 4.2 g
-Prop_RL target 4.2 g, volume 0.11 cm3, now 4.2 g
+Motor_FL target 30.5 g, volume 12.98 cm3, now 30.5 g
+Motor_FR target 30.5 g, volume 12.98 cm3, now 30.5 g
+Motor_RR target 30.5 g, volume 12.98 cm3, now 30.5 g
+Motor_RL target 30.5 g, volume 12.98 cm3, now 30.5 g
+Before mass Prop_FL volume 2.669 cm3 bodies 1
+Prop_FL target 4.2 g, volume 2.67 cm3, now 4.2 g
+Before mass Prop_FR volume 2.669 cm3 bodies 1
+Prop_FR target 4.2 g, volume 2.67 cm3, now 4.2 g
+Before mass Prop_RR volume 2.669 cm3 bodies 1
+Prop_RR target 4.2 g, volume 2.67 cm3, now 4.2 g
+Before mass Prop_RL volume 2.669 cm3 bodies 1
+Prop_RL target 4.2 g, volume 2.67 cm3, now 4.2 g
 Joint GimbalPitch
-Mass 0.618 kg, CM x=0.26 y=-0.07 z=2.00 cm
+Mass 0.653 kg, CM x=0.09 y=-0.09 z=2.10 cm
 Wrote D:\Reusable-Booster\fusion\BuildableQuad-arm.dxf
 Wrote D:\Reusable-Booster\fusion\BuildableQuad.f3d
 Wrote D:\Reusable-Booster\fusion\BuildableQuad.step
 Wrote D:\Reusable-Booster\fusion\buildable-preview.png
+Wrote D:\Reusable-Booster\fusion\buildable-preview-top.png
+Wrote D:\Reusable-Booster\fusion\buildable-preview-bay.png
+Wrote D:\Reusable-Booster\fusion\buildable-preview-prop.png
 BUILD_OK
